@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796045106244,
+      "tag": "0000_fishreo_accounts_auctions_transactions",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796045160696,
+      "tag": "0001_fishreo_policy_and_account_directory",
+      "breakpoints": true
+    }
+  ]
 }
