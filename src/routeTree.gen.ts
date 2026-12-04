@@ -10,33 +10,315 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppFishermenRouteImport } from './routes/_app/fishermen'
+import { Route as AppHistoryRouteImport } from './routes/_app/history'
+import { Route as AppPaymentsRouteImport } from './routes/_app/payments'
+import { Route as AppProfileRouteImport } from './routes/_app/profile'
+import { Route as AppReportsRouteImport } from './routes/_app/reports'
+import { Route as AppSalesRouteImport } from './routes/_app/sales'
+import { Route as SuperAdminIndexRouteImport } from './routes/super-admin/index'
+import { Route as SuperAdminAdminRouteImport } from './routes/super-admin/_admin'
+import { Route as SuperAdminLoginRouteImport } from './routes/super-admin/login'
+import { Route as AppAuctionsIndexRouteImport } from './routes/_app/auctions/index'
+import { Route as AppAuctionsAuctionIdRouteImport } from './routes/_app/auctions/$auctionId'
+import { Route as SuperAdminAdminAuctionsRouteImport } from './routes/super-admin/_admin/auctions'
+import { Route as SuperAdminAdminAuditLogsRouteImport } from './routes/super-admin/_admin/audit-logs'
+import { Route as SuperAdminAdminDashboardRouteImport } from './routes/super-admin/_admin/dashboard'
+import { Route as SuperAdminAdminPaymentsRouteImport } from './routes/super-admin/_admin/payments'
+import { Route as SuperAdminAdminProfileRouteImport } from './routes/super-admin/_admin/profile'
+import { Route as SuperAdminAdminReportsRouteImport } from './routes/super-admin/_admin/reports'
+import { Route as SuperAdminAdminSettingsRouteImport } from './routes/super-admin/_admin/settings'
+import { Route as SuperAdminAdminTransactionsRouteImport } from './routes/super-admin/_admin/transactions'
+import { Route as SuperAdminAdminUsersIndexRouteImport } from './routes/super-admin/_admin/users/index'
+import { Route as SuperAdminAdminUsersUserIdRouteImport } from './routes/super-admin/_admin/users/$userId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFishermenRoute = AppFishermenRouteImport.update({
+  id: '/fishermen',
+  path: '/fishermen',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppHistoryRoute = AppHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPaymentsRoute = AppPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReportsRoute = AppReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSalesRoute = AppSalesRouteImport.update({
+  id: '/sales',
+  path: '/sales',
+  getParentRoute: () => AppRoute,
+} as any)
+const SuperAdminIndexRoute = SuperAdminIndexRouteImport.update({
+  id: '/super-admin/',
+  path: '/super-admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuperAdminAdminRoute = SuperAdminAdminRouteImport.update({
+  id: '/super-admin/_admin',
+  path: '/super-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuperAdminLoginRoute = SuperAdminLoginRouteImport.update({
+  id: '/super-admin/login',
+  path: '/super-admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAuctionsIndexRoute = AppAuctionsIndexRouteImport.update({
+  id: '/auctions/',
+  path: '/auctions/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAuctionsAuctionIdRoute = AppAuctionsAuctionIdRouteImport.update({
+  id: '/auctions/$auctionId',
+  path: '/auctions/$auctionId',
+  getParentRoute: () => AppRoute,
+} as any)
+const SuperAdminAdminAuctionsRoute = SuperAdminAdminAuctionsRouteImport.update({
+  id: '/auctions',
+  path: '/auctions',
+  getParentRoute: () => SuperAdminAdminRoute,
+} as any)
+const SuperAdminAdminAuditLogsRoute =
+  SuperAdminAdminAuditLogsRouteImport.update({
+    id: '/audit-logs',
+    path: '/audit-logs',
+    getParentRoute: () => SuperAdminAdminRoute,
+  } as any)
+const SuperAdminAdminDashboardRoute =
+  SuperAdminAdminDashboardRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => SuperAdminAdminRoute,
+  } as any)
+const SuperAdminAdminPaymentsRoute = SuperAdminAdminPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => SuperAdminAdminRoute,
+} as any)
+const SuperAdminAdminProfileRoute = SuperAdminAdminProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => SuperAdminAdminRoute,
+} as any)
+const SuperAdminAdminReportsRoute = SuperAdminAdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => SuperAdminAdminRoute,
+} as any)
+const SuperAdminAdminSettingsRoute = SuperAdminAdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => SuperAdminAdminRoute,
+} as any)
+const SuperAdminAdminTransactionsRoute =
+  SuperAdminAdminTransactionsRouteImport.update({
+    id: '/transactions',
+    path: '/transactions',
+    getParentRoute: () => SuperAdminAdminRoute,
+  } as any)
+const SuperAdminAdminUsersIndexRoute =
+  SuperAdminAdminUsersIndexRouteImport.update({
+    id: '/users/',
+    path: '/users/',
+    getParentRoute: () => SuperAdminAdminRoute,
+  } as any)
+const SuperAdminAdminUsersUserIdRoute =
+  SuperAdminAdminUsersUserIdRouteImport.update({
+    id: '/users/$userId',
+    path: '/users/$userId',
+    getParentRoute: () => SuperAdminAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/fishermen': typeof AppFishermenRoute
+  '/history': typeof AppHistoryRoute
+  '/payments': typeof AppPaymentsRoute
+  '/profile': typeof AppProfileRoute
+  '/reports': typeof AppReportsRoute
+  '/sales': typeof AppSalesRoute
+  '/super-admin': typeof SuperAdminAdminRouteWithChildren
+  '/super-admin/login': typeof SuperAdminLoginRoute
+  '/super-admin/': typeof SuperAdminIndexRoute
+  '/auctions/$auctionId': typeof AppAuctionsAuctionIdRoute
+  '/super-admin/auctions': typeof SuperAdminAdminAuctionsRoute
+  '/super-admin/audit-logs': typeof SuperAdminAdminAuditLogsRoute
+  '/super-admin/dashboard': typeof SuperAdminAdminDashboardRoute
+  '/super-admin/payments': typeof SuperAdminAdminPaymentsRoute
+  '/super-admin/profile': typeof SuperAdminAdminProfileRoute
+  '/super-admin/reports': typeof SuperAdminAdminReportsRoute
+  '/super-admin/settings': typeof SuperAdminAdminSettingsRoute
+  '/super-admin/transactions': typeof SuperAdminAdminTransactionsRoute
+  '/auctions/': typeof AppAuctionsIndexRoute
+  '/super-admin/users/$userId': typeof SuperAdminAdminUsersUserIdRoute
+  '/super-admin/users/': typeof SuperAdminAdminUsersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/fishermen': typeof AppFishermenRoute
+  '/history': typeof AppHistoryRoute
+  '/payments': typeof AppPaymentsRoute
+  '/profile': typeof AppProfileRoute
+  '/reports': typeof AppReportsRoute
+  '/sales': typeof AppSalesRoute
+  '/super-admin': typeof SuperAdminIndexRoute
+  '/super-admin/login': typeof SuperAdminLoginRoute
+  '/auctions/$auctionId': typeof AppAuctionsAuctionIdRoute
+  '/super-admin/auctions': typeof SuperAdminAdminAuctionsRoute
+  '/super-admin/audit-logs': typeof SuperAdminAdminAuditLogsRoute
+  '/super-admin/dashboard': typeof SuperAdminAdminDashboardRoute
+  '/super-admin/payments': typeof SuperAdminAdminPaymentsRoute
+  '/super-admin/profile': typeof SuperAdminAdminProfileRoute
+  '/super-admin/reports': typeof SuperAdminAdminReportsRoute
+  '/super-admin/settings': typeof SuperAdminAdminSettingsRoute
+  '/super-admin/transactions': typeof SuperAdminAdminTransactionsRoute
+  '/auctions': typeof AppAuctionsIndexRoute
+  '/super-admin/users/$userId': typeof SuperAdminAdminUsersUserIdRoute
+  '/super-admin/users': typeof SuperAdminAdminUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/fishermen': typeof AppFishermenRoute
+  '/_app/history': typeof AppHistoryRoute
+  '/_app/payments': typeof AppPaymentsRoute
+  '/_app/profile': typeof AppProfileRoute
+  '/_app/reports': typeof AppReportsRoute
+  '/_app/sales': typeof AppSalesRoute
+  '/super-admin/_admin': typeof SuperAdminAdminRouteWithChildren
+  '/super-admin/login': typeof SuperAdminLoginRoute
+  '/super-admin/': typeof SuperAdminIndexRoute
+  '/_app/auctions/$auctionId': typeof AppAuctionsAuctionIdRoute
+  '/super-admin/_admin/auctions': typeof SuperAdminAdminAuctionsRoute
+  '/super-admin/_admin/audit-logs': typeof SuperAdminAdminAuditLogsRoute
+  '/super-admin/_admin/dashboard': typeof SuperAdminAdminDashboardRoute
+  '/super-admin/_admin/payments': typeof SuperAdminAdminPaymentsRoute
+  '/super-admin/_admin/profile': typeof SuperAdminAdminProfileRoute
+  '/super-admin/_admin/reports': typeof SuperAdminAdminReportsRoute
+  '/super-admin/_admin/settings': typeof SuperAdminAdminSettingsRoute
+  '/super-admin/_admin/transactions': typeof SuperAdminAdminTransactionsRoute
+  '/_app/auctions/': typeof AppAuctionsIndexRoute
+  '/super-admin/_admin/users/$userId': typeof SuperAdminAdminUsersUserIdRoute
+  '/super-admin/_admin/users/': typeof SuperAdminAdminUsersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/fishermen'
+    | '/history'
+    | '/payments'
+    | '/profile'
+    | '/reports'
+    | '/sales'
+    | '/super-admin'
+    | '/super-admin/login'
+    | '/super-admin/'
+    | '/auctions/$auctionId'
+    | '/super-admin/auctions'
+    | '/super-admin/audit-logs'
+    | '/super-admin/dashboard'
+    | '/super-admin/payments'
+    | '/super-admin/profile'
+    | '/super-admin/reports'
+    | '/super-admin/settings'
+    | '/super-admin/transactions'
+    | '/auctions/'
+    | '/super-admin/users/$userId'
+    | '/super-admin/users/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/fishermen'
+    | '/history'
+    | '/payments'
+    | '/profile'
+    | '/reports'
+    | '/sales'
+    | '/super-admin'
+    | '/super-admin/login'
+    | '/auctions/$auctionId'
+    | '/super-admin/auctions'
+    | '/super-admin/audit-logs'
+    | '/super-admin/dashboard'
+    | '/super-admin/payments'
+    | '/super-admin/profile'
+    | '/super-admin/reports'
+    | '/super-admin/settings'
+    | '/super-admin/transactions'
+    | '/auctions'
+    | '/super-admin/users/$userId'
+    | '/super-admin/users'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/_app/dashboard'
+    | '/_app/fishermen'
+    | '/_app/history'
+    | '/_app/payments'
+    | '/_app/profile'
+    | '/_app/reports'
+    | '/_app/sales'
+    | '/super-admin/_admin'
+    | '/super-admin/login'
+    | '/super-admin/'
+    | '/_app/auctions/$auctionId'
+    | '/super-admin/_admin/auctions'
+    | '/super-admin/_admin/audit-logs'
+    | '/super-admin/_admin/dashboard'
+    | '/super-admin/_admin/payments'
+    | '/super-admin/_admin/profile'
+    | '/super-admin/_admin/reports'
+    | '/super-admin/_admin/settings'
+    | '/super-admin/_admin/transactions'
+    | '/_app/auctions/'
+    | '/super-admin/_admin/users/$userId'
+    | '/super-admin/_admin/users/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  SuperAdminAdminRoute: typeof SuperAdminAdminRouteWithChildren
+  SuperAdminLoginRoute: typeof SuperAdminLoginRoute
+  SuperAdminIndexRoute: typeof SuperAdminIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +330,232 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/fishermen': {
+      id: '/_app/fishermen'
+      path: '/fishermen'
+      fullPath: '/fishermen'
+      preLoaderRoute: typeof AppFishermenRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/history': {
+      id: '/_app/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof AppHistoryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/payments': {
+      id: '/_app/payments'
+      path: '/payments'
+      fullPath: '/payments'
+      preLoaderRoute: typeof AppPaymentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/profile': {
+      id: '/_app/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/reports': {
+      id: '/_app/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AppReportsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/sales': {
+      id: '/_app/sales'
+      path: '/sales'
+      fullPath: '/sales'
+      preLoaderRoute: typeof AppSalesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/super-admin/': {
+      id: '/super-admin/'
+      path: '/super-admin'
+      fullPath: '/super-admin/'
+      preLoaderRoute: typeof SuperAdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/super-admin/_admin': {
+      id: '/super-admin/_admin'
+      path: '/super-admin'
+      fullPath: '/super-admin'
+      preLoaderRoute: typeof SuperAdminAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/super-admin/login': {
+      id: '/super-admin/login'
+      path: '/super-admin/login'
+      fullPath: '/super-admin/login'
+      preLoaderRoute: typeof SuperAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/auctions/': {
+      id: '/_app/auctions/'
+      path: '/auctions'
+      fullPath: '/auctions/'
+      preLoaderRoute: typeof AppAuctionsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/auctions/$auctionId': {
+      id: '/_app/auctions/$auctionId'
+      path: '/auctions/$auctionId'
+      fullPath: '/auctions/$auctionId'
+      preLoaderRoute: typeof AppAuctionsAuctionIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/super-admin/_admin/auctions': {
+      id: '/super-admin/_admin/auctions'
+      path: '/auctions'
+      fullPath: '/super-admin/auctions'
+      preLoaderRoute: typeof SuperAdminAdminAuctionsRouteImport
+      parentRoute: typeof SuperAdminAdminRoute
+    }
+    '/super-admin/_admin/audit-logs': {
+      id: '/super-admin/_admin/audit-logs'
+      path: '/audit-logs'
+      fullPath: '/super-admin/audit-logs'
+      preLoaderRoute: typeof SuperAdminAdminAuditLogsRouteImport
+      parentRoute: typeof SuperAdminAdminRoute
+    }
+    '/super-admin/_admin/dashboard': {
+      id: '/super-admin/_admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/super-admin/dashboard'
+      preLoaderRoute: typeof SuperAdminAdminDashboardRouteImport
+      parentRoute: typeof SuperAdminAdminRoute
+    }
+    '/super-admin/_admin/payments': {
+      id: '/super-admin/_admin/payments'
+      path: '/payments'
+      fullPath: '/super-admin/payments'
+      preLoaderRoute: typeof SuperAdminAdminPaymentsRouteImport
+      parentRoute: typeof SuperAdminAdminRoute
+    }
+    '/super-admin/_admin/profile': {
+      id: '/super-admin/_admin/profile'
+      path: '/profile'
+      fullPath: '/super-admin/profile'
+      preLoaderRoute: typeof SuperAdminAdminProfileRouteImport
+      parentRoute: typeof SuperAdminAdminRoute
+    }
+    '/super-admin/_admin/reports': {
+      id: '/super-admin/_admin/reports'
+      path: '/reports'
+      fullPath: '/super-admin/reports'
+      preLoaderRoute: typeof SuperAdminAdminReportsRouteImport
+      parentRoute: typeof SuperAdminAdminRoute
+    }
+    '/super-admin/_admin/settings': {
+      id: '/super-admin/_admin/settings'
+      path: '/settings'
+      fullPath: '/super-admin/settings'
+      preLoaderRoute: typeof SuperAdminAdminSettingsRouteImport
+      parentRoute: typeof SuperAdminAdminRoute
+    }
+    '/super-admin/_admin/transactions': {
+      id: '/super-admin/_admin/transactions'
+      path: '/transactions'
+      fullPath: '/super-admin/transactions'
+      preLoaderRoute: typeof SuperAdminAdminTransactionsRouteImport
+      parentRoute: typeof SuperAdminAdminRoute
+    }
+    '/super-admin/_admin/users/': {
+      id: '/super-admin/_admin/users/'
+      path: '/users'
+      fullPath: '/super-admin/users/'
+      preLoaderRoute: typeof SuperAdminAdminUsersIndexRouteImport
+      parentRoute: typeof SuperAdminAdminRoute
+    }
+    '/super-admin/_admin/users/$userId': {
+      id: '/super-admin/_admin/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/super-admin/users/$userId'
+      preLoaderRoute: typeof SuperAdminAdminUsersUserIdRouteImport
+      parentRoute: typeof SuperAdminAdminRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppFishermenRoute: typeof AppFishermenRoute
+  AppHistoryRoute: typeof AppHistoryRoute
+  AppPaymentsRoute: typeof AppPaymentsRoute
+  AppProfileRoute: typeof AppProfileRoute
+  AppReportsRoute: typeof AppReportsRoute
+  AppSalesRoute: typeof AppSalesRoute
+  AppAuctionsAuctionIdRoute: typeof AppAuctionsAuctionIdRoute
+  AppAuctionsIndexRoute: typeof AppAuctionsIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppDashboardRoute: AppDashboardRoute,
+  AppFishermenRoute: AppFishermenRoute,
+  AppHistoryRoute: AppHistoryRoute,
+  AppPaymentsRoute: AppPaymentsRoute,
+  AppProfileRoute: AppProfileRoute,
+  AppReportsRoute: AppReportsRoute,
+  AppSalesRoute: AppSalesRoute,
+  AppAuctionsAuctionIdRoute: AppAuctionsAuctionIdRoute,
+  AppAuctionsIndexRoute: AppAuctionsIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
+interface SuperAdminAdminRouteChildren {
+  SuperAdminAdminAuctionsRoute: typeof SuperAdminAdminAuctionsRoute
+  SuperAdminAdminAuditLogsRoute: typeof SuperAdminAdminAuditLogsRoute
+  SuperAdminAdminDashboardRoute: typeof SuperAdminAdminDashboardRoute
+  SuperAdminAdminPaymentsRoute: typeof SuperAdminAdminPaymentsRoute
+  SuperAdminAdminProfileRoute: typeof SuperAdminAdminProfileRoute
+  SuperAdminAdminReportsRoute: typeof SuperAdminAdminReportsRoute
+  SuperAdminAdminSettingsRoute: typeof SuperAdminAdminSettingsRoute
+  SuperAdminAdminTransactionsRoute: typeof SuperAdminAdminTransactionsRoute
+  SuperAdminAdminUsersUserIdRoute: typeof SuperAdminAdminUsersUserIdRoute
+  SuperAdminAdminUsersIndexRoute: typeof SuperAdminAdminUsersIndexRoute
+}
+
+const SuperAdminAdminRouteChildren: SuperAdminAdminRouteChildren = {
+  SuperAdminAdminAuctionsRoute: SuperAdminAdminAuctionsRoute,
+  SuperAdminAdminAuditLogsRoute: SuperAdminAdminAuditLogsRoute,
+  SuperAdminAdminDashboardRoute: SuperAdminAdminDashboardRoute,
+  SuperAdminAdminPaymentsRoute: SuperAdminAdminPaymentsRoute,
+  SuperAdminAdminProfileRoute: SuperAdminAdminProfileRoute,
+  SuperAdminAdminReportsRoute: SuperAdminAdminReportsRoute,
+  SuperAdminAdminSettingsRoute: SuperAdminAdminSettingsRoute,
+  SuperAdminAdminTransactionsRoute: SuperAdminAdminTransactionsRoute,
+  SuperAdminAdminUsersUserIdRoute: SuperAdminAdminUsersUserIdRoute,
+  SuperAdminAdminUsersIndexRoute: SuperAdminAdminUsersIndexRoute,
+}
+
+const SuperAdminAdminRouteWithChildren = SuperAdminAdminRoute._addFileChildren(
+  SuperAdminAdminRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  SuperAdminAdminRoute: SuperAdminAdminRouteWithChildren,
+  SuperAdminLoginRoute: SuperAdminLoginRoute,
+  SuperAdminIndexRoute: SuperAdminIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
